@@ -1,0 +1,14 @@
+{
+  "name": "dsh-desktop-tauri",
+  "version": "0.1.0",
+  "description": "DeepSeek Harness 桌面版（Tauri 外壳）",
+  "private": true,
+  "scripts": {
+    "tauri": "tauri",
+    "build:app": "tauri build --no-bundle",
+    "build:installer": "tauri build --bundles nsis"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

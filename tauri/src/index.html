@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DeepSeek Harness Desktop</title>
+<style>
+  :root {
+    --bg: #0b0f1a;
+    --fg: #e8ecf8;
+    --muted: #8b93ad;
+    --accent: #7c8cff;
+    --accent2: #67e8f9;
+    --danger: #f87171;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+    background:
+      radial-gradient(1100px 640px at 50% -10%, rgba(93, 106, 255, .17), transparent 62%),
+      radial-gradient(820px 560px at 88% 112%, rgba(103, 232, 249, .09), transparent 55%),
+      var(--bg);
+    color: var(--fg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 32px;
+    max-width: 640px;
+    animation: rise .6s cubic-bezier(.2, .8, .2, 1) both;
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: none; }
+  }
+  .mark {
+    position: relative;
+    width: 128px;
+    height: 128px;
+    margin-bottom: 6px;
+    filter: drop-shadow(0 10px 44px rgba(124, 140, 255, .38));
+    animation: float 3.6s ease-in-out infinite;
+  }
+  @keyframes float { 50% { transform: translateY(-6px); } }
+  .mark svg { position: absolute; inset: 0; }
+  .ring { animation: spin 16s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  h1 {
+    font-size: 25px;
+    font-weight: 600;
+    letter-spacing: .05em;
+  }
+  .sub {
+    color: var(--muted);
+    font-size: 12.5px;
+    letter-spacing: .3em;
+    margin-top: -10px;
+    padding-left: .3em;
+  }
+  .status {
+    margin-top: 16px;
+    color: var(--muted);
+    font-size: 13px;
+    min-height: 19px;
+    text-align: center;
+    transition: opacity .2s ease;
+    word-break: break-all;
+  }
+  .status.error { color: var(--danger); }
+  .dots { display: flex; gap: 7px; margin-top: 2px; }
+  .dots span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    opacity: .35;
+    animation: pulse 1.2s ease-in-out infinite;
+  }
+  .dots span:nth-child(2) { animation-delay: .15s; }
+  .dots span:nth-child(3) { animation-delay: .3s; }
+  @keyframes pulse { 50% { opacity: 1; transform: translateY(-4px); } }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; }
+  }
+</style>
+</head>
+<body>
+  <main class="stage">
+    <div class="mark" aria-hidden="true">
+      <svg class="ring" viewBox="0 0 120 120" fill="none">
+        <circle cx="60" cy="60" r="52" stroke="url(#g)" stroke-opacity=".38" stroke-width="2" stroke-dasharray="4 9" />
+        <defs>
+          <linearGradient id="g" x1="16" y1="12" x2="104" y2="108" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#67e8f9" />
+            <stop offset="1" stop-color="#8b7bff" />
+          </linearGradient>
+        </defs>
+      </svg>
+      <svg class="core" viewBox="0 0 120 120" fill="none">
+        <circle cx="60" cy="60" r="40" stroke="url(#g)" stroke-opacity=".18" stroke-width="1.5" />
+        <rect x="33" y="33" width="54" height="54" rx="14" transform="rotate(45 60 60)"
+              fill="url(#g)" fill-opacity=".16" stroke="url(#g)" stroke-width="2.5" />
+        <path d="M60 46 L71 60 L60 74 L49 60 Z" fill="url(#g)" />
+      </svg>
+    </div>
+    <h1>DeepSeek Harness</h1>
+    <p class="sub">桌面版 · DESKTOP · TAURI</p>
+    <div class="status" id="status">正在启动…</div>
+    <div class="dots" id="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+  </main>
+  <script>
+    window.__setStatus = function (text) {
+      var el = document.getElementById('status');
+      if (el) el.textContent = text;
+    };
+    window.__setError = function (text) {
+      var el = document.getElementById('status');
+      if (el) {
+        el.textContent = text;
+        el.className = 'status error';
+      }
+      var dots = document.getElementById('dots');
+      if (dots) dots.style.display = 'none';
+    };
+  </script>
+</body>
+</html>

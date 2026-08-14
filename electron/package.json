@@ -1,0 +1,84 @@
+{
+  "name": "dsh-desktop",
+  "productName": "DeepSeek Harness Desktop",
+  "version": "0.1.0",
+  "description": "DeepSeek Harness 桌面版：Electron 外壳内嵌 dsh web 服务，打包为独立可执行程序",
+  "author": "DeepSeek Harness Desktop",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^37.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.deepseek.dsh.desktop",
+    "productName": "DeepSeek Harness Desktop",
+    "asar": true,
+    "npmRebuild": false,
+    "files": [
+      "main.js",
+      "splash.html"
+    ],
+    "extraResources": [
+      {
+        "from": "../dsh-runtime/node_modules",
+        "to": "dsh/node_modules",
+        "filter": [
+          "**/*",
+          "!**/.bin/**",
+          "!**/.package-lock.json",
+          "!**/*.md",
+          "!**/LICENSE*",
+          "!**/README*",
+          "!**/CHANGELOG*",
+          "!**/*.map",
+          "!**/.github/**"
+        ]
+      },
+      {
+        "from": "../runtime",
+        "to": "runtime"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "artifactName": "DeepSeek-Harness-Desktop-${version}-${arch}-Setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "runAfterFinish": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "deleteAppDataOnUninstall": false
+    },
+    "electronLanguages": [
+      "zh-CN",
+      "en-US"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "electronDownload": {
+      "mirror": "https://npmmirror.com/mirrors/electron/"
+    }
+  }
+}

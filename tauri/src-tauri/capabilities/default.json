@@ -1,0 +1,6 @@
+{
+  "identifier": "default",
+  "description": "启动画面窗口：不使用任何特权 IPC",
+  "windows": ["main"],
+  "permissions": []
+}

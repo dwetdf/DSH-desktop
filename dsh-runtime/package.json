@@ -1,0 +1,9 @@
+{
+  "name": "dsh-runtime",
+  "version": "0.1.0",
+  "description": "DeepSeek Harness Desktop 的内嵌 DSH 运行时依赖目录（独立安装，打包时整体复制进应用）",
+  "private": true,
+  "dependencies": {
+    "@deepseek-ai/dsh": "0.1.0-rc.6"
+  }
+}

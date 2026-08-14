@@ -1,0 +1,14 @@
+.npm-cache/
+node_modules/
+dsh-runtime/node_modules/
+runtime/
+electron/node_modules/
+electron/dist/
+electron/dsh-runtime/
+tauri/node_modules/
+tauri/src-tauri/target/
+tauri/src-tauri/gen/
+tauri/src-tauri/resources/
+releases/
+*.log
+.git-proxy-backup.txt

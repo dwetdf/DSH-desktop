@@ -1,0 +1,6 @@
+node_modules/
+.npm-cache/
+src-tauri/target/
+src-tauri/gen/
+src-tauri/resources/
+portable-test/
